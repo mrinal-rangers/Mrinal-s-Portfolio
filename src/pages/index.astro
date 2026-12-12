@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PostList from '../components/PostList.astro';
+import { getPosts } from '../lib/posts';
+import { LINKS } from '../consts';
+
+const blog = (await getPosts('blog')).slice(0, 6);
+const essays = (await getPosts('essays')).slice(0, 4);
+---
+
+<Base>
+  <h1>Mrinal Deb</h1>
+  <p>
+    I'm a software engineer at <a href="/work">Microsoft</a>, where I build AI agents and security automation. That
+    includes computer-use agents, retrieval-augmented assistants, and the evaluation systems that tell us whether any of
+    it actually works.
+  </p>
+  <p>
+    Outside of work I build <a href="/work#pixelforge">PixelForge</a>, a desktop app where a manager agent coordinates
+    a team of specialized coding agents. I've also solved 1,000+ problems on LeetCode.
+  </p>
+  <p>
+    I <a href="/blog">write</a> about what I learn shipping agents to real users, and about the
+    <a href="/essays">beliefs</a> that shape how I spend my time. You can find me on <a href={LINKS.x}>X</a>,
+    <a href={LINKS.github}>GitHub</a>, and <a href={LINKS.linkedin}>LinkedIn</a>.
+  </p>
+
+  <h2 class="section-label">Writing</h2>
+  <PostList posts={blog} base="/blog" />
+
+  <h2 class="section-label">Essays</h2>
+  <PostList posts={essays} base="/essays" />
+</Base>

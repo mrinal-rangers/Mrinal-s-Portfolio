@@ -1,0 +1,26 @@
+---
+import Base from './Base.astro';
+import { formatDate, readingTime } from '../lib/posts';
+
+interface Props {
+  title: string;
+  description: string;
+  date: Date;
+  body?: string;
+  back: { href: string; label: string };
+}
+
+const { title, description, date, body, back } = Astro.props;
+---
+
+<Base title={title} description={description} type="article">
+  <article>
+    <h1>{title}</h1>
+    <p class="post-meta">
+      <time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingTime(body)} min read
+    </p>
+    <slot />
+  </article>
+  <hr />
+  <p><a href={back.href}>← {back.label}</a></p>
+</Base>

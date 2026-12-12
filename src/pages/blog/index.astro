@@ -1,0 +1,15 @@
+---
+import Base from '../../layouts/Base.astro';
+import PostList from '../../components/PostList.astro';
+import { getPosts } from '../../lib/posts';
+
+const posts = await getPosts('blog');
+---
+
+<Base title="Blog" description="Notes on building AI agents: RAG, orchestration, evals, local models, and automation.">
+  <h1>Blog</h1>
+  <p class="muted">
+    Field notes from building production agents: retrieval, orchestration, evaluation, and the tooling around them.
+  </p>
+  <PostList posts={posts} base="/blog" />
+</Base>
