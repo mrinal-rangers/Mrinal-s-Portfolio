@@ -2,8 +2,10 @@
 import Base from '../layouts/Base.astro';
 ---
 
-<Base title="Not found">
-  <h1>404</h1>
-  <p class="muted">This page doesn't exist. Maybe it never did.</p>
-  <p><a href="/">← Back home</a></p>
+<Base title="Not Found">
+  <div class="wrap narrow page">
+    <p class="eyebrow">404</p>
+    <h1 class="display-sm">This Page Doesn't Exist</h1>
+    <p class="lede">Maybe it never did. Try the <a href="/">homepage</a> or the <a href="/blog">blog</a>.</p>
+  </div>
 </Base>

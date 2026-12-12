@@ -1,15 +1,16 @@
 ---
-title: 'One agent with skills, or an orchestrator with specialists?'
+title: 'One Generalist or a Team of Specialists? Choosing Your Agent Architecture'
 description: 'When a single agent loaded with skills beats a multi-agent system, when it does not, and how to tell which one you need.'
 date: 2026-12-03
 tags: ['agents', 'architecture', 'multi-agent']
+category: 'technical'
 ---
 
 Every agent project eventually hits the same fork. Do you keep one agent and keep teaching it new things? Or do you split the work across an orchestrator and a set of specialist subagents?
 
-I've built both: production multi-agent applications at work, and [PixelForge](/work#pixelforge), where a manager agent coordinates specialized coding agents. Here's how I think about the choice.
+I've built both: production multi-agent applications at work, and [PixelForge](/#projects), where a manager agent coordinates specialized coding agents. Here's how I think about the choice.
 
-## Option A: a single agent with skills
+## Option A: A Single Agent with Skills
 
 A *skill* is a packaged capability: instructions, maybe a few scripts or templates, and a short description. The agent sees only the descriptions up front. When a task matches, it loads the full skill into context. This is progressive disclosure, and it's why a single agent can know about dozens of capabilities without drowning in them.
 
@@ -26,7 +27,7 @@ A *skill* is a packaged capability: instructions, maybe a few scripts or templat
 - **No real parallelism.** One loop does one thing at a time.
 - **Conflicting instructions.** Twenty skills written by five teams will eventually contradict each other.
 
-## Option B: an orchestrator with specialist subagents
+## Option B: An Orchestrator with Specialist Subagents
 
 An orchestrator plans the work, delegates pieces to specialists (each with its own prompt, tools, and clean context window), and assembles the results.
 
@@ -44,7 +45,7 @@ An orchestrator plans the work, delegates pieces to specialists (each with its o
 - **Harder to debug.** Failures hide in the seams: a vague delegation, a misread result, two agents editing the same file.
 - **Harder to evaluate.** You need to score each specialist *and* the orchestration. That's why we built per-turn *and* per-session evals for our multi-agent systems.
 
-## A decision checklist
+## A Decision Checklist
 
 Start with a single agent. Move to an orchestrator only when you can point at one of these:
 
@@ -55,7 +56,7 @@ Start with a single agent. Move to an orchestrator only when you can point at on
 
 If none of these apply, more agents will mostly give you more failure modes.
 
-## Patterns that make orchestration work
+## Patterns That Make Orchestration Work
 
 - **Delegate outcomes, not steps.** "Find every caller of `X` and report file:line" beats "search for X."
 - **Give subagents complete context.** They start with nothing. Write the brief as if for a new teammate.
@@ -63,7 +64,7 @@ If none of these apply, more agents will mostly give you more failure modes.
 - **Keep writes single-threaded.** Let many agents read in parallel, but be careful with parallel writers to the same resource.
 - **Bound everything.** Max turns, max tool calls, max spend per subagent.
 
-## The hybrid I actually recommend
+## The Hybrid I Actually Recommend
 
 In practice the best systems are usually a **single primary agent with skills, plus the ability to spawn short-lived subagents** for exploration or parallel work. The primary agent owns the conversation and the final answer. Subagents are disposable workers with clean context that return compact results.
 

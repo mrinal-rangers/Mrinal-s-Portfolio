@@ -1,15 +1,16 @@
 ---
-title: 'Building evals for multi-agent systems with Microsoft Foundry'
+title: 'Measure Before You Ship: Evaluating Multi-Agent Systems with Microsoft Foundry'
 description: 'A practical guide to evaluating any multi-agent system with Foundry: built-in evaluators, custom code and LLM-judge evaluators, and scoring per turn and per session.'
 date: 2026-12-06
 tags: ['evals', 'microsoft-foundry', 'agents', 'multi-agent']
+category: 'technical'
 ---
 
 "It looked good when I tried it" is not an evaluation. As agent systems grow from one prompt to a team of agents calling tools, intuition stops scaling. You need numbers you can track release over release.
 
 I designed an evaluation microservice that's now used by more than five multi-agent applications covering 25+ agents. It's built on Microsoft Foundry's evaluation stack plus our own evaluators. Here's the approach, generalized so you can apply it to any multi-agent system.
 
-## What makes multi-agent evals hard
+## What Makes Multi-Agent Evals Hard
 
 A single chatbot has one input and one output. A multi-agent system has:
 
@@ -24,13 +25,13 @@ A great final answer can hide a wasteful path, and a correct intermediate step c
 2. **Per agent and tool call.** Did the right agent get the task? Did it call the right tool with the right arguments?
 3. **Per session.** Did the user's goal get accomplished, and how efficiently?
 
-## Step 1: capture the right data
+## Step 1: Capture the Right Data
 
 You can't evaluate what you didn't log. For each turn, record the user query, the final response, the retrieved context (if any), the tool definitions available, the tool calls made (name, arguments, result), which agent handled it, and latency and token counts. Group turns by session ID.
 
 Foundry's tracing (OpenTelemetry-based) captures much of this automatically for agents running in Foundry. For agents running elsewhere, emit the same fields yourself. A flat JSONL file per evaluation run is a perfectly good start.
 
-## Step 2: use the built-in evaluators
+## Step 2: Use the Built-In Evaluators
 
 The `azure-ai-evaluation` Python SDK ships with evaluators that cover most of the common ground:
 
@@ -65,7 +66,7 @@ tool_accuracy = ToolCallAccuracyEvaluator(model_config=judge)
 
 Use a strong model as the judge, and keep it fixed across runs. Changing the judge changes the ruler.
 
-## Step 3: write custom evaluators
+## Step 3: Write Custom Evaluators
 
 Built-in evaluators measure general quality. Your system also has **domain rules** nobody else knows. A custom evaluator is just a callable that returns a dictionary of scores.
 
@@ -95,7 +96,7 @@ class RoutingEvaluator:
 
 **LLM-judge evaluators** handle the fuzzy rules: "Did the remediation guidance include a rollback step?" or "Did the agent ask for confirmation before a destructive action?" Write a tight rubric, ask for a score *and* a short reason, and spot-check the judge against human labels before you trust it. Foundry supports prompt-based custom evaluators for exactly this.
 
-## Step 4: run it
+## Step 4: Run It
 
 `evaluate()` runs every evaluator over a dataset, maps columns to evaluator inputs, and can log results to your Foundry project so runs are comparable in the portal:
 
@@ -124,7 +125,7 @@ result = evaluate(
 )
 ```
 
-## Step 5: roll turns up into sessions
+## Step 5: Roll Turns Up Into Sessions
 
 Per-turn scores don't tell you whether the user got what they came for. For each session, compute:
 
@@ -135,13 +136,13 @@ Per-turn scores don't tell you whether the user got what they came for. For each
 
 This per-turn plus per-session split is the core of the service we built. It's what lets one team improve a specialist without accidentally breaking the end-to-end experience.
 
-## Step 6: make it continuous
+## Step 6: Make It Continuous
 
 - **Offline, before release:** run a fixed golden dataset (start with 50–200 real, anonymized conversations) on every significant change. Block releases on regressions.
 - **Online, in production:** sample live traffic and run the cheaper evaluators continuously, with alerts when scores drift.
 - **Close the loop:** every production failure becomes a new test case.
 
-## Lessons learned
+## Lessons Learned
 
 - **Separate retrieval from generation.** If you're doing RAG, score retrieval on its own first. See my post on [RAG strategies](/blog/rag-strategies).
 - **Calibrate your judges.** An unvalidated LLM judge is just a confident opinion.

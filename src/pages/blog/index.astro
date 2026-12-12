@@ -1,15 +1,19 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PostList from '../../components/PostList.astro';
+import WritingTabs from '../../components/WritingTabs.astro';
 import { getPosts } from '../../lib/posts';
 
-const posts = await getPosts('blog');
+const posts = await getPosts();
 ---
 
-<Base title="Blog" description="Notes on building AI agents: RAG, orchestration, evals, local models, and automation.">
-  <h1>Blog</h1>
-  <p class="muted">
-    Field notes from building production agents: retrieval, orchestration, evaluation, and the tooling around them.
-  </p>
-  <PostList posts={posts} base="/blog" />
+<Base title="Blog" description="Writing on AI agents, RAG, evals, and local models, plus essays on careers, time, and what comes next.">
+  <div class="wrap narrow page">
+    <p class="eyebrow">Blog</p>
+    <h1 class="display-sm">Notes from Building Agents, and Everything Around Them</h1>
+    <p class="lede">
+      Technical deep dives from shipping agents to real users, and non-technical essays on the beliefs that shape how I
+      work.
+    </p>
+    <WritingTabs posts={posts} id="blog" />
+  </div>
 </Base>

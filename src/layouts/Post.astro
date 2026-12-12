@@ -1,26 +1,31 @@
 ---
 import Base from './Base.astro';
 import { formatDate, readingTime } from '../lib/posts';
+import { CATEGORIES } from '../consts';
 
 interface Props {
   title: string;
   description: string;
   date: Date;
+  category: 'technical' | 'non-technical';
   body?: string;
-  back: { href: string; label: string };
 }
 
-const { title, description, date, body, back } = Astro.props;
+const { title, description, date, category, body } = Astro.props;
+const label = CATEGORIES.find((c) => c.id === category)?.label;
 ---
 
 <Base title={title} description={description} type="article">
-  <article>
-    <h1>{title}</h1>
+  <article class="wrap narrow page post">
+    <p class="eyebrow"><a href={`/blog#${category}`}>{label}</a></p>
+    <h1 class="display-sm">{title}</h1>
+    <p class="post-dek">{description}</p>
     <p class="post-meta">
       <time datetime={date.toISOString()}>{formatDate(date)}</time> · {readingTime(body)} min read
     </p>
-    <slot />
+    <div class="prose">
+      <slot />
+    </div>
+    <p class="back"><a href={`/blog#${category}`}>← All {label} Posts</a></p>
   </article>
-  <hr />
-  <p><a href={back.href}>← {back.label}</a></p>
 </Base>

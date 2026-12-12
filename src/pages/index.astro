@@ -1,33 +1,83 @@
 ---
 import Base from '../layouts/Base.astro';
-import PostList from '../components/PostList.astro';
+import Experience from '../components/Experience.astro';
+import WritingTabs from '../components/WritingTabs.astro';
 import { getPosts } from '../lib/posts';
-import { LINKS } from '../consts';
+import { LINKS, SITE } from '../consts';
 
-const blog = (await getPosts('blog')).slice(0, 6);
-const essays = (await getPosts('essays')).slice(0, 4);
+const posts = await getPosts();
 ---
 
 <Base>
-  <h1>Mrinal Deb</h1>
-  <p>
-    I'm a software engineer at <a href="/work">Microsoft</a>, where I build AI agents and security automation. That
-    includes computer-use agents, retrieval-augmented assistants, and the evaluation systems that tell us whether any of
-    it actually works.
-  </p>
-  <p>
-    Outside of work I build <a href="/work#pixelforge">PixelForge</a>, a desktop app where a manager agent coordinates
-    a team of specialized coding agents. I've also solved 1,000+ problems on LeetCode.
-  </p>
-  <p>
-    I <a href="/blog">write</a> about what I learn shipping agents to real users, and about the
-    <a href="/essays">beliefs</a> that shape how I spend my time. You can find me on <a href={LINKS.x}>X</a>,
-    <a href={LINKS.github}>GitHub</a>, and <a href={LINKS.linkedin}>LinkedIn</a>.
-  </p>
+  <div class="wrap home-grid">
+    <div class="home-main">
+      <section id="about" class="section">
+        <p class="eyebrow">{SITE.role} · {SITE.location}</p>
+        <h1 class="display">Mrinal Deb</h1>
+        <p class="lede">
+          I build AI agents that do real work: computer-use agents that remediate security findings, retrieval systems
+          that answer with evidence, and the evaluation pipelines that tell us whether any of it is actually good.
+        </p>
+        <p>
+          At Microsoft, I work on agentic security automation. My agents have automated 49 remediation workflows, generated
+          2,000+ remediation options for 300+ findings, and serve 200+ people every day. I also built an evaluation service
+          on Microsoft Foundry that 25+ agents across 5 applications use to measure quality per turn and per session.
+        </p>
+        <p>
+          Outside of work I'm building <a href="#projects">PixelForge</a>, a desktop app where a manager agent directs a
+          team of specialist coding agents. I've solved 1,000+ problems on <a href={LINKS.leetcode}>LeetCode</a>{' '}
+          (rating ~1,900), and I <a href="/blog">write</a> about agents, technology, and the beliefs that shape how I spend
+          my time.
+        </p>
+      </section>
 
-  <h2 class="section-label">Writing</h2>
-  <PostList posts={blog} base="/blog" />
+      <section id="experience" class="section">
+        <h2 class="section-title">Experience</h2>
+        <Experience />
+      </section>
 
-  <h2 class="section-label">Essays</h2>
-  <PostList posts={essays} base="/essays" />
+      <section id="projects" class="section">
+        <h2 class="section-title">Projects</h2>
+        <div class="project">
+          <div class="project-head">
+            <h3><a href="https://github.com/mrinal-rangers/PixelForge">PixelForge</a></h3>
+            <span class="meta">Aug 2026 – Oct 2026</span>
+          </div>
+          <p>
+            A desktop multi-agent coding platform. A manager agent breaks work down and coordinates specialized coding
+            agents running in parallel terminals, with shared context and review built in.
+          </p>
+          <p class="skills"><span>Stack:</span> Electron · React · TypeScript · SQLite · Node.js</p>
+        </div>
+        <h3 class="sub-label">Skills</h3>
+        <ul class="chips">
+          {
+            ['TypeScript', 'JavaScript', 'SQL', 'PowerShell', 'React', 'React Native', 'Node.js', 'Electron', 'Azure', 'Bicep', 'Microsoft Foundry', 'OpenAI Responses API', 'RAG', 'Agent Evaluation'].map(
+              (s) => <li>{s}</li>,
+            )
+          }
+        </ul>
+      </section>
+
+      <section id="writing" class="section">
+        <div class="section-head">
+          <h2 class="section-title">Writing</h2>
+          <a class="see-all" href="/blog">View All Posts →</a>
+        </div>
+        <WritingTabs posts={posts} id="home" limit={5} />
+      </section>
+    </div>
+
+    <aside class="art" aria-label="Illustration">
+      <figure>
+        <img
+          src="/skyline.webp"
+          width="1024"
+          height="1536"
+          alt="Illustrated skylines: Seattle with the Space Needle above, Hyderabad with the Charminar below."
+        />
+        <figcaption>Hyderabad → Seattle. Where I am, and where the work is.</figcaption>
+      </figure>
+    </aside>
+  </div>
 </Base>

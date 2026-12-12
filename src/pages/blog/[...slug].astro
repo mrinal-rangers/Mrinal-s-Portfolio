@@ -4,7 +4,7 @@ import Post from '../../layouts/Post.astro';
 import { getPosts } from '../../lib/posts';
 
 export async function getStaticPaths() {
-  const posts = await getPosts('blog');
+  const posts = await getPosts();
   return posts.map((post) => ({ params: { slug: post.id }, props: { post } }));
 }
 
@@ -12,6 +12,6 @@ const { post } = Astro.props;
 const { Content } = await render(post);
 ---
 
-<Post {...post.data} body={post.body} back={{ href: '/blog', label: 'All posts' }}>
+<Post {...post.data} body={post.body}>
   <Content />
 </Post>

@@ -1,0 +1,52 @@
+---
+import PostList from './PostList.astro';
+import { CATEGORIES } from '../consts';
+import type { Post } from '../lib/posts';
+
+interface Props {
+  posts: Post[];
+  id: string;
+  limit?: number;
+}
+
+const { posts, id, limit } = Astro.props;
+const groups = CATEGORIES.map((c) => {
+  const all = posts.filter((p) => p.data.category === c.id);
+  return { ...c, all, shown: limit ? all.slice(0, limit) : all };
+});
+---
+
+<div class="tabs" data-tabs>
+  {
+    groups.map((g, i) => (
+      <>
+        <input type="radio" name={`${id}-tab`} id={`${id}-${g.id}`} value={g.id} checked={i === 0} />
+        <label for={`${id}-${g.id}`}>
+          {g.label} <span class="count">{g.all.length}</span>
+        </label>
+      </>
+    ))
+  }
+  {
+    groups.map((g) => (
+      <div class={`tab-panel panel-${g.id}`}>
+        <PostList posts={g.shown} />
+        {limit && g.all.length > limit && (
+          <p class="more">
+            <a href={`/blog#${g.id}`}>All {g.label.toLowerCase()} posts →</a>
+          </p>
+        )}
+      </div>
+    ))
+  }
+</div>
+
+<script>
+  const select = () => {
+    const id = location.hash.slice(1);
+    if (id !== 'technical' && id !== 'non-technical') return;
+    document.querySelectorAll<HTMLInputElement>(`[data-tabs] input[value="${id}"]`).forEach((el) => (el.checked = true));
+  };
+  select();
+  window.addEventListener('hashchange', select);
+</script>

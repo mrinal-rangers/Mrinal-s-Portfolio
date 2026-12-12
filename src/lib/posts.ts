@@ -1,9 +1,9 @@
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Kind = 'blog' | 'essays';
+export type Post = CollectionEntry<'blog'>;
 
-export async function getPosts<K extends Kind>(kind: K): Promise<CollectionEntry<K>[]> {
-  const entries = (await getCollection(kind, ({ data }) => import.meta.env.DEV || !data.draft)) as CollectionEntry<K>[];
+export async function getPosts(): Promise<Post[]> {
+  const entries = await getCollection('blog', ({ data }) => import.meta.env.DEV || !data.draft);
   return entries.sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf());
 }
 

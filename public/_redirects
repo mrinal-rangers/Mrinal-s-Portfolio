@@ -1,0 +1,3 @@
+/essays /blog#non-technical 301
+/essays/* /blog/:splat 301
+/work /#experience 301
