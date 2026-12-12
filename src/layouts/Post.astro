@@ -17,6 +17,7 @@ const label = CATEGORIES.find((c) => c.id === category)?.label;
 
 <Base title={title} description={description} type="article">
   <article class="wrap narrow page post">
+    <a class="back-link" href="/blog">← Blog</a>
     <p class="eyebrow"><a href={`/blog#${category}`}>{label}</a></p>
     <h1 class="display-sm">{title}</h1>
     <p class="post-dek">{description}</p>

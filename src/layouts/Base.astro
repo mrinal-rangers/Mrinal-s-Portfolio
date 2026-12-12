@@ -16,7 +16,6 @@ const { title, description = SITE.description, type = 'website' } = Astro.props;
 const pageTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, Astro.site);
 const ogImage = new URL('/skyline.webp', Astro.site);
-const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const year = new Date().getFullYear();
 
 const topLinks = [
@@ -25,7 +24,6 @@ const topLinks = [
   { label: 'X', href: LINKS.x, icon: 'x' },
   { label: 'LeetCode', href: LINKS.leetcode, icon: 'leetcode' },
   { label: SITE.email, href: LINKS.email, icon: 'email' },
-  { label: SITE.phone, href: LINKS.phone, icon: 'phone' },
 ];
 ---
 
@@ -53,40 +51,6 @@ const topLinks = [
   </head>
   <body>
     <a class="skip" href="#content">Skip to content</a>
-    <div class="topbar">
-      <div class="wrap topbar-inner">
-        <ul class="contact-links" aria-label="Contact and profiles">
-          {
-            topLinks.map((l) => (
-              <li>
-                <a href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>
-                  <Icon name={l.icon} />
-                  <span>{l.label}</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-        <a class="btn-resume" href={SITE.resume} download>
-          <Icon name="download" /> Download Resume
-        </a>
-      </div>
-    </div>
-    <header class="site-header">
-      <div class="wrap header-inner">
-        <a class="wordmark" href="/">Mrinal Deb</a>
-        <nav aria-label="Sections">
-          {
-            SECTIONS.map(({ href, label }) => (
-              <a href={href} aria-current={href === '/blog' && path.startsWith('/blog') ? 'page' : undefined}>
-                {label}
-              </a>
-            ))
-          }
-        </nav>
-      </div>
-    </header>
-
     <main id="content">
       <slot />
     </main>
@@ -104,16 +68,35 @@ const topLinks = [
           <div>
             <h2 class="footer-label">Navigate</h2>
             <ul class="footer-list">
+              <li><a href="/">Home</a></li>
               {SECTIONS.map(({ href, label }) => <li><a href={href}>{label}</a></li>)}
-              <li><a href="/rss.xml">RSS Feed</a></li>
             </ul>
           </div>
           <div>
             <h2 class="footer-label">Elsewhere</h2>
             <ul class="footer-list">
-              {topLinks.slice(0, 4).map((l) => <li><a href={l.href} rel="me noopener">{l.label}</a></li>)}
-              <li><a href={LINKS.phone}>{SITE.phone}</a></li>
-              <li><a href={SITE.resume} download>Resume (PDF)</a></li>
+              {
+                topLinks.map((l) => (
+                  <li>
+                    <a class="icon-link" href={l.href} rel={l.href.startsWith('http') ? 'me noopener' : undefined}>
+                      <Icon name={l.icon} />
+                      <span>{l.icon === 'email' ? 'Email' : l.label}</span>
+                    </a>
+                  </li>
+                ))
+              }
+              <li>
+                <a class="icon-link" href={SITE.resume} download>
+                  <Icon name="download" />
+                  <span>Resume (PDF)</span>
+                </a>
+              </li>
+              <li>
+                <a class="icon-link" href="/rss.xml">
+                  <Icon name="rss" />
+                  <span>RSS Feed</span>
+                </a>
+              </li>
             </ul>
           </div>
         </div>

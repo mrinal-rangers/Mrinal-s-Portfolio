@@ -5,7 +5,6 @@ export const SITE = {
   description:
     'Software engineer at Microsoft building AI agents and security automation. Writing about agents, RAG, evals, and the decisions that compound.',
   email: 'mrinalenquiry@gmail.com',
-  phone: '+91 95405 32841',
   location: 'Hyderabad, India',
   resume: '/Mrinal_Deb_Resume.pdf',
 };
@@ -16,7 +15,6 @@ export const LINKS = {
   x: 'https://x.com/Mrinal_Deb_',
   leetcode: 'https://leetcode.com/u/mrinal_rewa/',
   email: `mailto:${SITE.email}`,
-  phone: 'tel:+919540532841',
 };
 
 export const CONTACTS = [
@@ -25,7 +23,6 @@ export const CONTACTS = [
   { label: 'X', href: LINKS.x },
   { label: 'LeetCode', href: LINKS.leetcode },
   { label: 'Email', href: LINKS.email },
-  { label: SITE.phone, href: LINKS.phone },
 ];
 
 export const SECTIONS = [
