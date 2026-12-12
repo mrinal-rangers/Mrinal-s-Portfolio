@@ -3,7 +3,7 @@ export const SITE = {
   title: 'Mrinal Deb · Software Engineer',
   role: 'Software Engineer at Microsoft',
   description:
-    'Software engineer at Microsoft building AI agents and security automation. Writing about agents, RAG, evals, and the decisions that compound.',
+    'Software engineer at Microsoft working on AI agents, evals, developer tools, and agentic security remediation. Writing about agents, RAG, evals, and the decisions that compound.',
   email: 'mrinalenquiry@gmail.com',
   location: 'Hyderabad, India',
   resume: '/Mrinal_Deb_Resume.pdf',
