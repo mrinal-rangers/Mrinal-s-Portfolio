@@ -18,9 +18,13 @@ const posts = await getPosts();
           My goal is simple: make AI produce results you can trust. Accurate, grounded, and measurable.
         </p>
         <p>
-          I work on AI agents and the systems around them: evaluations that measure quality, plugins and developer
-          productivity tools that put agents where engineers already work, and cybersecurity scanning paired with agentic
-          remediation that turns findings into fixes.
+          I build AI-native systems: agents that use computers the way people do, the harnesses that run and orchestrate
+          them, and evaluations that measure whether their answers are actually right. A background in mathematics shapes
+          how I approach this, through careful reasoning, measurement, and proof over vibes.
+        </p>
+        <p>
+          My work spans plugins and developer productivity tools that bring agents into the places engineers already work,
+          and cybersecurity scanning paired with agentic remediation that turns findings into fixes.
         </p>
         <p>
           I also <a href="/blog">write</a> about agents, technology, and the beliefs that shape how I spend my time.
@@ -46,13 +50,20 @@ const posts = await getPosts();
           <p class="skills"><span>Stack:</span> Electron · React · TypeScript · SQLite · Node.js</p>
         </div>
         <h3 class="sub-label">Skills</h3>
-        <ul class="chips">
-          {
-            ['TypeScript', 'JavaScript', 'SQL', 'PowerShell', 'React', 'React Native', 'Node.js', 'Electron', 'Azure', 'Bicep', 'Microsoft Foundry', 'OpenAI Responses API', 'RAG', 'Agent Evaluation'].map(
-              (s) => <li>{s}</li>,
-            )
-          }
-        </ul>
+        {
+          [
+            ['AI & Agents', ['Computer-Use Agents', 'Agent Harnesses', 'Multi-Agent Orchestration', 'Microsoft Foundry', 'Azure OpenAI', 'OpenAI Responses API', 'RAG', 'Agent Evaluation', 'Copilot Studio', 'MCP']],
+            ['Azure & Cloud', ['Azure', 'Azure Functions', 'App Service', 'AKS', 'Azure AI Search', 'Cosmos DB', 'Key Vault', 'Entra ID', 'Bicep', 'ARM Templates', 'Azure Monitor']],
+            ['DevOps', ['Azure DevOps', 'Azure Pipelines', 'Azure Repos', 'Azure Boards', 'GitHub Actions', 'CI/CD', 'Docker', 'Kubernetes', 'Infrastructure as Code']],
+            ['Security & Networking', ['Vulnerability Scanning', 'Security Remediation', 'CodeQL', 'Microsoft Defender for Cloud', 'Threat Modeling', 'Virtual Networks', 'Private Endpoints', 'NSGs & Firewalls', 'DNS', 'On-Prem & Hybrid Infrastructure']],
+            ['Languages & Frameworks', ['TypeScript', 'JavaScript', 'Python', 'C#', 'SQL', 'PowerShell', 'React', 'Node.js', 'Electron']],
+          ].map(([group, items]) => (
+            <div class="skill-group">
+              <p class="skill-group-label">{group}</p>
+              <ul class="chips">{(items as string[]).map((s) => <li>{s}</li>)}</ul>
+            </div>
+          ))
+        }
       </section>
 
       <section id="writing" class="section">

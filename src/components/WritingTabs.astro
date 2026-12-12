@@ -17,36 +17,78 @@ const groups = CATEGORIES.map((c) => {
 ---
 
 <div class="tabs" data-tabs>
-  {
-    groups.map((g, i) => (
-      <>
-        <input type="radio" name={`${id}-tab`} id={`${id}-${g.id}`} value={g.id} checked={i === 0} />
-        <label for={`${id}-${g.id}`}>
+  <div class="tab-list" role="tablist">
+    {
+      groups.map((g, i) => (
+        <button
+          type="button"
+          role="tab"
+          id={`${id}-tab-${g.id}`}
+          aria-controls={`${id}-panel-${g.id}`}
+          aria-selected={i === 0 ? 'true' : 'false'}
+          tabindex={i === 0 ? 0 : -1}
+          data-tab={g.id}
+        >
           {g.label} <span class="count">{g.all.length}</span>
-        </label>
-      </>
-    ))
-  }
-  {
-    groups.map((g) => (
-      <div class={`tab-panel panel-${g.id}`}>
-        <PostList posts={g.shown} />
-        {limit && g.all.length > limit && (
-          <p class="more">
-            <a href={`/blog#${g.id}`}>All {g.label.toLowerCase()} posts →</a>
-          </p>
-        )}
-      </div>
-    ))
-  }
+        </button>
+      ))
+    }
+  </div>
+  <div class="tab-panels">
+    {
+      groups.map((g, i) => (
+        <div
+          class="tab-panel"
+          role="tabpanel"
+          id={`${id}-panel-${g.id}`}
+          aria-labelledby={`${id}-tab-${g.id}`}
+          data-panel={g.id}
+          data-active={i === 0 ? 'true' : undefined}
+        >
+          <PostList posts={g.shown} />
+          {limit && g.all.length > limit && (
+            <p class="more">
+              <a href={`/blog#${g.id}`}>All {g.label.toLowerCase()} posts →</a>
+            </p>
+          )}
+        </div>
+      ))
+    }
+  </div>
 </div>
 
 <script>
-  const select = () => {
+  const activate = (root: Element, id: string, focus = false) => {
+    root.querySelectorAll<HTMLButtonElement>('[data-tab]').forEach((tab) => {
+      const on = tab.dataset.tab === id;
+      tab.setAttribute('aria-selected', String(on));
+      tab.tabIndex = on ? 0 : -1;
+      if (on && focus) tab.focus({ preventScroll: true });
+    });
+    root.querySelectorAll<HTMLElement>('[data-panel]').forEach((panel) => {
+      if (panel.dataset.panel === id) panel.dataset.active = 'true';
+      else delete panel.dataset.active;
+    });
+  };
+
+  document.querySelectorAll('[data-tabs]').forEach((root) => {
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    tabs.forEach((tab, i) => {
+      tab.addEventListener('click', () => activate(root, tab.dataset.tab!));
+      tab.addEventListener('keydown', (e) => {
+        if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+        e.preventDefault();
+        const next = tabs[(i + (e.key === 'ArrowRight' ? 1 : tabs.length - 1)) % tabs.length];
+        activate(root, next.dataset.tab!, true);
+      });
+    });
+  });
+
+  const fromHash = () => {
     const id = location.hash.slice(1);
     if (id !== 'technical' && id !== 'non-technical') return;
-    document.querySelectorAll<HTMLInputElement>(`[data-tabs] input[value="${id}"]`).forEach((el) => (el.checked = true));
+    document.querySelectorAll('[data-tabs]').forEach((root) => activate(root, id));
   };
-  select();
-  window.addEventListener('hashchange', select);
+  fromHash();
+  window.addEventListener('hashchange', fromHash);
 </script>

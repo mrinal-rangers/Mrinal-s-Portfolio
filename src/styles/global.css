@@ -380,6 +380,20 @@ img {
   color: var(--text-soft);
 }
 
+.skill-group + .skill-group {
+  margin-top: 22px;
+}
+
+.skill-group-label {
+  margin: 0 0 10px;
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--faint);
+}
+
 /* Illustration */
 .art figure {
   position: sticky;
@@ -405,27 +419,22 @@ img {
 }
 
 /* ---------- Tabs ---------- */
-.tabs {
+.tab-list {
   display: flex;
   flex-wrap: wrap;
-  align-items: flex-end;
   gap: 0 28px;
   border-bottom: 1px solid var(--line-strong);
 }
 
-.tabs input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.tabs label {
+.tab-list button {
   display: inline-flex;
   align-items: center;
   gap: 8px;
   padding: 0 0 12px;
   margin-bottom: -1px;
+  border: 0;
   border-bottom: 2px solid transparent;
+  background: none;
   font-family: var(--sans);
   font-size: 15px;
   font-weight: 500;
@@ -433,16 +442,16 @@ img {
   cursor: pointer;
 }
 
-.tabs label:hover {
+.tab-list button:hover,
+.tab-list button[aria-selected='true'] {
   color: var(--text);
 }
 
-.tabs input:checked + label {
-  color: var(--text);
+.tab-list button[aria-selected='true'] {
   border-bottom-color: var(--text);
 }
 
-.tabs input:focus-visible + label {
+.tab-list button:focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
 }
@@ -456,22 +465,18 @@ img {
   color: var(--muted);
 }
 
+/* Panels share one grid cell so switching tabs never changes the page height. */
+.tab-panels {
+  display: grid;
+}
+
 .tab-panel {
-  display: none;
-  flex-basis: 100%;
-  order: 10;
-  margin-bottom: -1px;
-  border-top: 1px solid var(--line-strong);
-  background: var(--bg);
+  grid-area: 1 / 1;
+  visibility: hidden;
 }
 
-.tabs:has(input[value='technical']:checked) .panel-technical,
-.tabs:has(input[value='non-technical']:checked) .panel-non-technical {
-  display: block;
-}
-
-.tabs {
-  border-bottom: 0;
+.tab-panel[data-active] {
+  visibility: visible;
 }
 
 /* ---------- Post list ---------- */
