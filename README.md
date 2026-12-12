@@ -5,8 +5,7 @@ Personal site and blog of Mrinal Deb, built with [Astro](https://astro.build) an
 ## Structure
 
 - `src/content/blog/`: technical posts (agents, RAG, evals, local models)
-- `src/content/essays/`: essays (predictions, mindset, career)
-- `src/pages/`: home, blog, essays, work, RSS
+- `src/pages/`: home (about, experience, projects, writing), blog with Technical / Non-technical tabs, RSS
 - `src/consts.ts`: name, links, and navigation
 
 ## Develop
@@ -22,7 +21,7 @@ Requires Node 22.12 or later.
 
 ## Write a post
 
-Add a Markdown or MDX file to `src/content/blog/` or `src/content/essays/`:
+Add a Markdown or MDX file to `src/content/blog/` and set `category: technical` or `category: non-technical` in the frontmatter:
 
 ```md
 ---
