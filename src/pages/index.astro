@@ -6,6 +6,36 @@ import { getPosts } from '../lib/posts';
 import { LINKS, SITE } from '../consts';
 
 const posts = await getPosts();
+
+const projects = [
+  {
+    name: 'Wi-Fi Speed Scout',
+    repo: 'mrinal-rangers/wifi-speed-scout',
+    icon: '/logos/wifi-speed-scout.svg',
+    meta: 'Dec 2026 · Open Source · macOS',
+    summary:
+      'A native macOS app that measures the real internet speed of every saved Wi-Fi network in range, so you can pick the fastest one before you commit to it. It tests each network in turn with a live loader and then switches you back to your original connection.',
+    stack: 'Swift · SwiftUI · CoreWLAN · Keychain · GitHub Actions',
+  },
+  {
+    name: 'PixelForge',
+    repo: 'mrinal-rangers/PixelForge',
+    icon: '/logos/pixelforge.png',
+    meta: 'Aug 2026 – Oct 2026 · Desktop',
+    summary:
+      'A desktop multi-agent coding platform. A manager agent breaks work down and coordinates specialized coding agents running in parallel terminals, with shared context and review built in.',
+    stack: 'Electron · React · TypeScript · SQLite · Node.js',
+  },
+].map((p) => ({ ...p, url: `https://github.com/${p.repo}`, stars: null as number | null }));
+
+await Promise.all(
+  projects.map(async (p) => {
+    try {
+      const res = await fetch(`https://api.github.com/repos/${p.repo}`, { headers: { 'User-Agent': 'mrinaldeb.pages.dev' } });
+      if (res.ok) p.stars = (await res.json()).stargazers_count;
+    } catch {}
+  }),
+);
 ---
 
 <Base>
@@ -38,28 +68,28 @@ const posts = await getPosts();
 
       <section id="projects" class="section">
         <h2 class="section-title">Projects</h2>
-        <div class="project">
-          <div class="project-head">
-            <h3><a href="https://github.com/mrinal-rangers/wifi-speed-scout">Wi-Fi Speed Scout</a></h3>
-            <span class="meta">Dec 2026 · Open Source</span>
-          </div>
-          <p>
-            A native macOS app that measures the real internet speed of every saved Wi-Fi network in range, so you can
-            pick the fastest one before you commit to it. It tests each network in turn with a live loader and then
-            switches you back to your original connection.
-          </p>
-          <p class="skills"><span>Stack:</span> Swift · SwiftUI · CoreWLAN · Keychain · GitHub Actions</p>
-        </div>
-        <div class="project">
-          <div class="project-head">
-            <h3><a href="https://github.com/mrinal-rangers/PixelForge">PixelForge</a></h3>
-            <span class="meta">Aug 2026 – Oct 2026</span>
-          </div>
-          <p>
-            A desktop multi-agent coding platform. A manager agent breaks work down and coordinates specialized coding
-            agents running in parallel terminals, with shared context and review built in.
-          </p>
-          <p class="skills"><span>Stack:</span> Electron · React · TypeScript · SQLite · Node.js</p>
+        <div class="projects">
+          {
+            projects.map((p) => (
+              <article class="project">
+                <img class="project-icon" src={p.icon} alt="" width="52" height="52" loading="lazy" />
+                <div class="project-body">
+                  <div class="project-head">
+                    <h3><a href={p.url}>{p.name}</a></h3>
+                    <a class="stars" href={`${p.url}/stargazers`} aria-label={`GitHub stars for ${p.name}`}>
+                      <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true" fill="currentColor">
+                        <path d="M8 .25a.75.75 0 0 1 .67.42l1.88 3.8 4.19.61a.75.75 0 0 1 .42 1.28l-3.04 2.96.72 4.18a.75.75 0 0 1-1.09.79L8 12.31l-3.75 1.98a.75.75 0 0 1-1.09-.79l.72-4.18L.84 6.36a.75.75 0 0 1 .42-1.28l4.19-.61L7.33.67A.75.75 0 0 1 8 .25Z" />
+                      </svg>
+                      <span data-stars={p.repo}>{p.stars ?? '–'}</span>
+                    </a>
+                  </div>
+                  <p class="meta">{p.meta}</p>
+                  <p>{p.summary}</p>
+                  <p class="skills"><span>Stack:</span> {p.stack}</p>
+                </div>
+              </article>
+            ))
+          }
         </div>
         <h3 class="sub-label">Skills</h3>
         {
@@ -99,4 +129,12 @@ const posts = await getPosts();
       </figure>
     </aside>
   </div>
+  <script>
+    document.querySelectorAll<HTMLElement>('[data-stars]').forEach(async (el) => {
+      try {
+        const res = await fetch(`https://api.github.com/repos/${el.dataset.stars}`);
+        if (res.ok) el.textContent = String((await res.json()).stargazers_count);
+      } catch {}
+    });
+  </script>
 </Base>

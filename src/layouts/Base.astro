@@ -100,5 +100,15 @@ const topLinks = [
         </div>
       </div>
     </footer>
+    <script>
+      const externalize = (a: HTMLAnchorElement) => {
+        const isExternal = /^https?:/.test(a.href) && a.host !== location.host;
+        if (isExternal || a.pathname.endsWith('.pdf')) {
+          a.target = '_blank';
+          a.relList.add('noopener', 'noreferrer');
+        }
+      };
+      document.querySelectorAll<HTMLAnchorElement>('a[href]').forEach(externalize);
+    </script>
   </body>
 </html>

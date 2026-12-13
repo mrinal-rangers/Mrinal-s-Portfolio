@@ -265,9 +265,10 @@ img {
   letter-spacing: 0.02em;
 }
 
-.mark-dtu {
-  background: #7a1f1f;
-  color: #fff;
+.mark-logo {
+  object-fit: contain;
+  padding: 3px;
+  background: #fff;
 }
 
 .ms-grid {
@@ -348,10 +349,72 @@ img {
 }
 
 /* Projects */
+.projects {
+  display: grid;
+  gap: 18px;
+}
+
+.project {
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr);
+  gap: 20px;
+  padding: 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 14px;
+  transition: border-color 0.2s ease;
+}
+
+.project:hover {
+  border-color: var(--text-soft);
+}
+
+.project-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: 12px;
+}
+
+.project-body > p {
+  margin: 8px 0 0;
+}
+
+.project-body > p.meta {
+  margin-top: 2px;
+}
+
+.stars {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 3px 10px;
+  border: 1px solid var(--line-strong);
+  border-radius: 999px;
+  font-family: var(--sans);
+  font-size: 13px;
+  color: var(--text-soft);
+  text-decoration: none;
+}
+
+.stars svg {
+  color: #e3b341;
+}
+
+.stars:hover {
+  color: var(--text);
+  border-color: var(--text-soft);
+}
+
+@media (max-width: 560px) {
+  .project {
+    grid-template-columns: 1fr;
+    padding: 20px;
+  }
+}
+
 .project-head {
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 16px;
   flex-wrap: wrap;
 }
