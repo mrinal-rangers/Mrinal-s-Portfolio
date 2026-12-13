@@ -378,6 +378,14 @@ img {
   margin: 8px 0 0;
 }
 
+.project-body > p.project-links {
+  display: flex;
+  gap: 18px;
+  margin-top: 12px;
+  font-family: var(--sans);
+  font-size: 14px;
+}
+
 .project-body > p.meta {
   margin-top: 2px;
 }
