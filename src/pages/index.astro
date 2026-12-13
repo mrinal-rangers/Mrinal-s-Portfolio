@@ -15,8 +15,8 @@ const projects = [
     meta: 'Dec 2026 · Open Source · macOS',
     summary:
       'A native macOS app that shows how fast each saved Wi-Fi network in range really is before you settle on one. It briefly joins each network with your saved password, measures ping, download and upload with a live spinner per row, highlights the fastest, then reconnects you to your original network.',
-    stack: 'Swift · SwiftUI · CoreWLAN · CoreLocation · Keychain · XCTest · GitHub Actions',
-    download: 'https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest',
+    stack: 'Swift · SwiftUI · CoreWLAN · CoreLocation · Keychain · XCTest · GitHub Actions · DMG packaging · Developer ID signing & notarization (CI)',
+    download: 'https://github.com/mrinal-rangers/wifi-speed-scout/releases/latest/download/WiFiSpeedScout.dmg',
   },
   {
     name: 'PixelForge',
@@ -89,7 +89,7 @@ await Promise.all(
                   <p class="skills"><span>Stack:</span> {p.stack}</p>
                   {p.download && (
                     <p class="project-links">
-                      <a href={p.download}>Download for macOS ↓</a>
+                      <a href={p.download}>Download for macOS (.dmg) ↓</a>
                       <a href={`${p.url}/releases`}>Releases</a>
                     </p>
                   )}
